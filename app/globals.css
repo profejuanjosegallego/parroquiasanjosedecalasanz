@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/*
+  Sistema de diseño de la Parroquia San José de Calasanz.
+  Estética católica, moderna y profesional: champaña, café y dorado.
+  Títulos en serif elegante (Cormorant); texto en sans legible (Inter).
+*/
+@theme {
+  /* Fondos claros (champaña / crema) */
+  --color-cream: #faf7f0;
+  --color-champagne-50: #f5eee0;
+  --color-champagne-100: #ece1cc;
+  --color-champagne-200: #ddccab;
+  --color-champagne-300: #cab488;
+
+  /* Dorado de acento */
+  --color-gold-400: #c4a35c;
+  --color-gold-500: #ab8744;
+  --color-gold-600: #8c6c33;
+
+  /* Café (texto, fondos oscuros) — contrastes altos para buena lectura */
+  --color-coffee-400: #735540;
+  --color-coffee-500: #5a4130;
+  --color-coffee-600: #463021;
+  --color-coffee-700: #33231a;
+  --color-espresso: #241813;
+
+  /* Tipografías */
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-inter);
+}
+
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-espresso);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Línea decorativa dorada centrada bajo los títulos */
+.divider-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-gold-500);
+}
+.divider-gold::before,
+.divider-gold::after {
+  content: "";
+  height: 1px;
+  width: 2.75rem;
+  background: linear-gradient(to right, transparent, var(--color-gold-400));
+}
+.divider-gold::after {
+  background: linear-gradient(to left, transparent, var(--color-gold-400));
+}
+
+/* Realce sutil de enlaces de navegación */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1.5px;
+  width: 0;
+  background: var(--color-gold-400);
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Animación suave de aparición */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Patrón sutil para fondos oscuros (textura discreta) */
+.bg-texture {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(196, 163, 92, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(196, 163, 92, 0.08), transparent 40%);
+}
